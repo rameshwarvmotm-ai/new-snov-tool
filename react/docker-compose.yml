@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  react-app:
+    build: .
+    container_name: react_app
+    ports:
+      - "8086:80"   # Hostinger VPS will serve at http://yourdomain:8080
+    restart: unless-stopped

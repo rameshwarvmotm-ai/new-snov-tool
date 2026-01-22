@@ -1,0 +1,9 @@
+Flask
+Flask-CORS
+Flask-SocketIO
+numpy
+pandas
+playwright
+python-socketio
+eventlet
+aiohttp

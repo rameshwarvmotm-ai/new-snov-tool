@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+services:
+  snov-tool:
+    build: .
+    container_name: snov-tool
+    ports:
+      - "3015:3014"
+      - "5679:5678" # Port for debugpy
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=production
+    volumes:
+      # Optional: persist logs if you write logs to /app/logs
+      - ./logs:/app/logs
+    restart: unless-stopped
+    shm_size: 2gb
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    stop_grace_period: 80s
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3014/"]
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
+    networks:
+      - snov-tool-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+networks:
+  snov-tool-network:
+    driver: bridge
